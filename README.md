@@ -128,3 +128,21 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek ini di lingkungan Windows
 
 9.  **Akses Aplikasi**
     Buka browser dan kunjungi `http://localhost:8000`.
+
+## Panduan Instalasi (Linux/macOS)
+
+Langkahnya sama seperti panduan Windows di atas, dengan dua perbedaan:
+
+1.  Salin file contoh konfigurasi dengan perintah berikut, bukan `copy`:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+2.  Pastikan folder `storage` dan `bootstrap/cache` dapat ditulis oleh web server:
+
+    ```bash
+    chmod -R ug+rw storage bootstrap/cache
+    ```
+
+Selebihnya identik: `composer install`, `npm install`, `php artisan key:generate`, `php artisan migrate:fresh --seed`, lalu jalankan `php artisan serve` dan `npm run dev` di dua terminal.
